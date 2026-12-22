@@ -50,7 +50,8 @@
     addMonthly(res.deals);if(!gamesError)lastGameGood=t;
   }catch(_){gamesError=true;games.freePartial=true;}finally{pending.games=false;drawGames();}
  }
- function target(key){return games.deals.find(r=>r.favoriteKey===key)||favorites[key]||library.find(r=>r.favoriteKey===key)||games.monthly.find(r=>r.favoriteKey===key);}
+ const pcRecent=new Map();
+ function target(key){return games.deals.find(r=>r.favoriteKey===key)||favorites[key]||pcRecent.get(key)||library.find(r=>r.favoriteKey===key)||games.monthly.find(r=>r.favoriteKey===key);}
  function favoriteGame(key){if(!validKey.test(key))return;if(Object.prototype.hasOwnProperty.call(favorites,key))delete favorites[key];else{
   const r=target(key);if(!r)return;favorites[key]={title:r.title,store:r.store,cover:r.cover,genres:r.genres,year:r.year};
  }save('favorites',favorites);drawGames();}
@@ -71,6 +72,9 @@
  window.TechnoChollosWeb={ready(){hardware();document.addEventListener('visibilitychange',()=>{if(!document.hidden){hardware();if(document.body.dataset.view==='games')loadGames();}});setInterval(()=>{if(!document.hidden){hardware();if(document.body.dataset.view==='games')loadGames();}},15*60000);},refresh:()=>hardware(true),loadGames,favoriteGame,
   open(id,kind,active){const r=state.entries.find(o=>o.id===id);if(!r||active&&!(r.activeUntil>now())){refreshRows();toast('La oferta ya no se puede confirmar.');return;}
    const target=kind==='direct'?r.direct:kind==='redirect'?r.offer:r.notice;open(target,hardwareHosts);},
+  pcRemember(shop,slug,title){if(!['steam','gog'].includes(shop)||!/^[a-z0-9-]{1,120}$/.test(slug)||typeof title!=='string'||!title||title.length>135)return;if(pcRecent.size>=80)pcRecent.delete(pcRecent.keys().next().value);pcRecent.set(shop+':'+slug,{title,store:shop});},
+  pcFavorite(shop,slug,title,cover){const key=shop+':'+slug;if(!['steam','gog'].includes(shop)||!/^[a-z0-9-]{1,120}$/.test(slug)||typeof title!=='string'||!title||title.length>135)return;
+   if(Object.prototype.hasOwnProperty.call(favorites,key))delete favorites[key];else if(Object.keys(favorites).length<500)favorites[key]={title,store:shop,cover:/^https:\/\/img[.]juegosdeoferta[.]com\/covers\/\d+\/[a-f0-9]+\/(192x256|384x512)[.]webp$/.test(cover)?cover:'',genres:[]};save('favorites',favorites);drawGames();},
   openGame(id){const r=gameById(id);if(r)open(r.url,gameHosts);else toast('Actualiza la oferta antes de abrirla.');},shareGame:copyLink,
   gameDetails:details,closeGameDetails:()=>{++detailGeneration;detail=[];},openGamesStore:code=>open(official[code],gameHosts),
   openGamesSource:()=>open('https://juegosdeoferta.com/desarrolladores',gameHosts),openEpicSource:()=>open('https://www.xataka.com/seleccion/regalos-misteriosos-descuentazos-75-asi-ofertas-navidenas-2026-epic-games-videojuegos-para-pc',gameHosts),
@@ -114,7 +118,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
  const menuTree={week:['Ofertas activas','week',[['all','Todo'],...Object.entries(catNames)]],consoles:['Consolas','gamepad',[['daily','Referencia diaria']]],reference:['Pantallas y sillas','compare',[['teles','Televisores'],['monitores','Monitores'],['sillas','Sillas']]],games:['Videojuegos PC','gamepad',[['offers','Ofertas'],['free','Solo 0 €'],['favorites','Favoritos'],['top','Top rebajas del mes']]],archive:['Historial','history',[['recent','Esta semana'],['week','Por semana'],['type','Por tipo']]]};
  const drawerGroups={}, drawerLinks=[];
  const menuLabel=(screen,sub)=>(menuTree[screen][2].find(x=>x[0]===sub)||[])[1]||'';
- const isDialogOpen=()=>[drawer,$('#catalog-dialog'),$('#game-detail')].some(d=>d.open);
+ const isDialogOpen=()=>[drawer,$('#catalog-dialog'),$('#game-detail'),$('#pc-detail')].some(d=>d.open);
  let menuSelection=false;
  function dialogState(){send('dialogState',isDialogOpen());}
  let drawerTimer=0;
@@ -154,7 +158,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   for(const [sub,label] of children){const b=create('button','drawer-link',label);b.type='button';b.dataset.view=screen;b.dataset.sub=sub;b.onclick=()=>{if(drawer.classList.contains('is-closing'))return;select(screen,sub);window.scrollTo(0,0);menuSelection=true;hideDrawer();};links.append(b);drawerLinks.push(b);}
   group.append(heading,links);$('#drawer-links').append(group);drawerGroups[screen]=group;
  }
- window.closeTopDialog=()=>{for(const dialog of [drawer,$('#catalog-dialog'),$('#game-detail')])if(dialog.open){if(dialog===drawer)hideDrawer();else dialog.close();return;}};
+ window.closeTopDialog=()=>{for(const dialog of [drawer,$('#catalog-dialog'),$('#game-detail'),$('#pc-detail')])if(dialog.open){if(dialog===drawer)hideDrawer();else dialog.close();return;}};
  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
  const df=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
  const at=s=>new Date(s+'T12:00:00Z');
@@ -287,6 +291,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   $('#refresh').hidden=next==='games'||next==='consoles'||next==='reference';$('#open-alerts').hidden=web||next==='games'||next==='consoles'||next==='reference';
   if(next==='games'||next==='consoles'||next==='reference'){$('#alert-panel').hidden=true;$('#open-alerts').setAttribute('aria-expanded','false');}
   $('#week-list').hidden=next!=='week';$('#archive-list').hidden=next!=='archive';
+  if(next!=='games')window.TechnoPcCatalog.show(false);
   if(next==='consoles'){clearTimeout(expiryTimer);window.TechnoChollosConsolas.show();return;}
   if(next==='reference'){clearTimeout(expiryTimer);window.TechnoChollosReferencia.show(sub);return;}
   if(next==='games'){
@@ -310,7 +315,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
  $('.finder').onsubmit=e=>{e.preventDefault();input.blur();update();};
  $('#hardware-sort').onchange=update;
  $('#hardware-reset').onclick=()=>{input.value='';hardStores.clear(false);$('#hardware-sort').value='recent';update();input.focus();};
- document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!(e.target instanceof Element&&e.target.closest('input,select,textarea,[contenteditable]'))&&!isDialogOpen()){e.preventDefault();(view==='games'?$('#game-query'):input).focus();}});
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!(e.target instanceof Element&&e.target.closest('input,select,textarea,[contenteditable]'))&&!isDialogOpen()){e.preventDefault();(view==='games'?$(gameMode==='offers'?'#pc-query':'#game-query'):input).focus();}});
  $('#open-alerts').onclick=()=>{const panel=$('#alert-panel');panel.hidden=!panel.hidden;$('#open-alerts').setAttribute('aria-expanded',String(!panel.hidden));};
  let gamesData={}, gamesBusy=true, gamesError=false, gamesRenderKey='', savedGames={}, favoritesOnly=false;
  const shopNames={steam:'Steam',epic:'Epic Games',ea:'EA app',ubisoft:'Ubisoft Store',gog:'GOG'};
@@ -410,7 +415,11 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const offer=create('div','game-offer');offer.append(prices,visit);info.append(offer,cardActions);row.append(art,info,star);return row;
  }
  function drawGameDeals(){
-  if(view!=='games')return;
+  const expanded=view==='games'&&gameMode==='offers';
+  const legacy=['#game-finder','#game-quick','#game-options','#games-list','#games-state','#game-free-warning','#games-status','#games-refresh'];
+  for(const sel of legacy)$(sel).classList.toggle('pc-legacy-hidden',expanded);
+  window.TechnoPcCatalog.show(expanded,gamesData.deals,{oldCard:gameCard,dialog:dialogState,isSaved:r=>Object.prototype.hasOwnProperty.call(savedGames,r.shop+':'+r.slug),save:r=>send('pcFavorite',r.shop,r.slug,r.title,r.cover),compare:(r,btn)=>{send('pcRemember',r.shop,r.slug,r.title);showDetails(r.shop+':'+r.slug,btn,r.title);},cover:s=>(gamesData.deals||[]).find(r=>r.favoriteKey?.endsWith(':'+s))?.cover||''});
+  if(view!=='games'||expanded){$('#upcoming').hidden=true;return;}
   const top=gameMode==='top';
   const now=Date.now(), cutoff=now-24*60*60*1000, free=price.value==='free', singleShop=gameStores.selected.size===1?[...gameStores.selected][0]:'';
   const valid=(gamesData.deals||[]).filter(g=>(g.campaign||g.seen>=cutoff)&&(!g.ends||g.ends>now));

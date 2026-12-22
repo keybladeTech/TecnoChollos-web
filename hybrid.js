@@ -28,5 +28,5 @@ window.TechnoChollosHybrid=(()=>{
   catch(_){return direct.getGames();}
  }
  async function getConsoleReference(){const d=await request('consolas');if(typeof d.csv!=='string'||d.csv.length>50000)throw Error('Datos de consolas no válidos');return d;}
- return Object.freeze({getHardware,getGames,getConsoleReference,getReference:(type,page)=>request('referencia',{tipo:type,pagina:page}),findGames:direct.findGames,gameDetails:direct.gameDetails});
+ return Object.freeze({getHardware,getGames,getConsoleReference,pcRequest:(action,params)=>request(action,params),getReference:(type,page)=>request('referencia',{tipo:type,pagina:page}),findGames:direct.findGames,gameDetails:direct.gameDetails});
 })();

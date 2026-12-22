@@ -169,5 +169,5 @@ async function gameDetails(slug,title){slug=text_(slug);title=gameTitle_(title);
  return out;
 }
 
-return Object.freeze({getHardware,getGames,findGames,gameDetails});
+return Object.freeze({getHardware,getGames,findGames,gameDetails,pcCover:k=>CATALOG.covers?.[k]||""});
 })();
