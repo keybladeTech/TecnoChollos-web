@@ -3,9 +3,9 @@ window.TechnoChollosHybrid=(()=>{
  const direct=window.TechnoChollosData, raw=window.TechnoChollosConfig?.endpoint;
  const endpoint=typeof raw==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{30,180}\/exec$/.test(raw)?raw:'';
  const allowedFeeds=new Set(['direct-game','direct-eci','cool-catalog-pcs','cool-catalog-lap','cool-catalog-tab','woo-life-parts','woo-life-pcs','woo-life-lap']);
- async function request(action){
+ async function request(action,params={}){
   if(!endpoint)throw Error('Endpoint sin configurar');
-  const u=new URL(endpoint);u.searchParams.set('api',action);
+  const u=new URL(endpoint);u.searchParams.set('api',action);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
   const r=await fetch(u,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow',signal:AbortSignal.timeout(18000)});
   if(r.status!==200||!/^https:\/\/script\.(google\.com|googleusercontent\.com)\//.test(r.url)||!/^application\/json(?:;|$)/i.test(r.headers.get('Content-Type')||''))throw Error('El motor no devolvió JSON');
   const t=await r.text();if(t.length>120000)throw Error('Respuesta demasiado grande');
@@ -28,5 +28,5 @@ window.TechnoChollosHybrid=(()=>{
   catch(_){return direct.getGames();}
  }
  async function getConsoleReference(){const d=await request('consolas');if(typeof d.csv!=='string'||d.csv.length>50000)throw Error('Datos de consolas no válidos');return d;}
- return Object.freeze({getHardware,getGames,getConsoleReference,findGames:direct.findGames,gameDetails:direct.gameDetails});
+ return Object.freeze({getHardware,getGames,getConsoleReference,getReference:(type,page)=>request('referencia',{tipo:type,pagina:page}),findGames:direct.findGames,gameDetails:direct.gameDetails});
 })();

@@ -111,7 +111,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   if(/\b(ssd|nvme|hdd|memoria ram|ddr[345]|procesador|cpu|gpu|rtx|tarjeta grafica|rx [0-9]+|ryzen|placa base|disco duro|fuente de alimentacion|ventilador|refrigeracion|chasis|gabinete|caja pc|pasta termica|tarjeta de red)\b/.test(t))return 'parts';
   return known?o.cat:'other';
  };
- const menuTree={week:['Ofertas activas','week',[['all','Todo'],...Object.entries(catNames)]],consoles:['Consolas','gamepad',[['daily','Referencia diaria']]],games:['Videojuegos PC','gamepad',[['offers','Ofertas'],['free','Solo 0 €'],['favorites','Favoritos'],['top','Top rebajas del mes']]],archive:['Historial','history',[['recent','Esta semana'],['week','Por semana'],['type','Por tipo']]]};
+ const menuTree={week:['Ofertas activas','week',[['all','Todo'],...Object.entries(catNames)]],consoles:['Consolas','gamepad',[['daily','Referencia diaria']]],reference:['Pantallas y sillas','compare',[['teles','Televisores'],['monitores','Monitores'],['sillas','Sillas']]],games:['Videojuegos PC','gamepad',[['offers','Ofertas'],['free','Solo 0 €'],['favorites','Favoritos'],['top','Top rebajas del mes']]],archive:['Historial','history',[['recent','Esta semana'],['week','Por semana'],['type','Por tipo']]]};
  const drawerGroups={}, drawerLinks=[];
  const menuLabel=(screen,sub)=>(menuTree[screen][2].find(x=>x[0]===sub)||[])[1]||'';
  const isDialogOpen=()=>[drawer,$('#catalog-dialog'),$('#game-detail')].some(d=>d.open);
@@ -148,7 +148,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
  },{passive:false});
  document.addEventListener('touchcancel',()=>{menuSwipe=null;},{passive:true});
  drawer.onclick=e=>{if(e.target===drawer&&e.clientX>drawer.getBoundingClientRect().right)hideDrawer();};
- drawer.addEventListener('close',()=>{clearTimeout(drawerTimer);drawerTimer=0;drawer.classList.remove('is-closing');document.body.classList.remove('drawer-open');openMenu.setAttribute('aria-expanded','false');if(menuSelection){const h=$(view==='games'?'#games-heading':view==='consoles'?'#console-heading':'#heading');h.focus({preventScroll:true});}else openMenu.focus({preventScroll:true});dialogState();});
+ drawer.addEventListener('close',()=>{clearTimeout(drawerTimer);drawerTimer=0;drawer.classList.remove('is-closing');document.body.classList.remove('drawer-open');openMenu.setAttribute('aria-expanded','false');if(menuSelection){const h=$(view==='games'?'#games-heading':view==='consoles'?'#console-heading':view==='reference'?'#ref-heading':'#heading');h.focus({preventScroll:true});}else openMenu.focus({preventScroll:true});dialogState();});
  for(const [screen,[name,symbol,children]] of Object.entries(menuTree)){
   const group=create('details','drawer-group'), heading=create('summary',''), angle=icon('chevron'), links=create('div','drawer-links');angle.classList.add('drawer-angle');heading.append(icon(symbol),create('span','',name),angle);
   for(const [sub,label] of children){const b=create('button','drawer-link',label);b.type='button';b.dataset.view=screen;b.dataset.sub=sub;b.onclick=()=>{if(drawer.classList.contains('is-closing'))return;select(screen,sub);window.scrollTo(0,0);menuSelection=true;hideDrawer();};links.append(b);drawerLinks.push(b);}
@@ -217,7 +217,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
  let expiryTimer=0;
  function update(){
   clearTimeout(expiryTimer);
-  if(view==='games'||view==='consoles')return;
+  if(view==='games'||view==='consoles'||view==='reference')return;
   const now=Date.now();
   const today=dayKey(now), week=monday(today), weekEnd=days(week,6);
   const rows=(state.entries||[]).filter(o=>o.date&&o.date<=today&&o.notice);
@@ -267,6 +267,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const indicator=create('span','');$('#status').replaceChildren(indicator,document.createTextNode(msg));
  }
  let lastSection='',sectionMotion;
+ window.TechnoChollosReferenciaNav=k=>select('reference',k);
  function select(next,sub=menuTree[next][2][0][0]){
   const section=next+':'+sub,animate=lastSection&&lastSection!==section;lastSection=section;
   if(next!=='games'&&(view!==next||next==='week'&&category!==sub||next==='archive'&&archiveMode!==sub)){input.value='';hardStores.close();}
@@ -278,15 +279,16 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
    gameMode=sub;favoritesOnly=gameMode==='favorites';if(gameMode==='free')price.value='free';
   }
   drawerLinks.forEach(b=>{if(b.dataset.view===next&&b.dataset.sub===sub)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  $('.offers').hidden=!['week','archive'].includes(next);$('#games-panel').hidden=next!=='games';$('#console-reference').hidden=next!=='consoles';
+  $('.offers').hidden=!['week','archive'].includes(next);$('#games-panel').hidden=next!=='games';$('#console-reference').hidden=next!=='consoles';$('#price-reference').hidden=next!=='reference';
   if(sectionMotion){sectionMotion.cancel();sectionMotion=null;}
-  const panel=next==='games'?$('#games-panel'):next==='consoles'?$('#console-reference'):$('.offers');
+  const panel=next==='games'?$('#games-panel'):next==='consoles'?$('#console-reference'):next==='reference'?$('#price-reference'):$('.offers');
   if(animate&&panel.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
    sectionMotion=panel.animate([{opacity:0.78,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:160,easing:'cubic-bezier(.2,.75,.25,1)'});
-  $('#refresh').hidden=next==='games'||next==='consoles';$('#open-alerts').hidden=web||next==='games'||next==='consoles';
-  if(next==='games'||next==='consoles'){$('#alert-panel').hidden=true;$('#open-alerts').setAttribute('aria-expanded','false');}
+  $('#refresh').hidden=next==='games'||next==='consoles'||next==='reference';$('#open-alerts').hidden=web||next==='games'||next==='consoles'||next==='reference';
+  if(next==='games'||next==='consoles'||next==='reference'){$('#alert-panel').hidden=true;$('#open-alerts').setAttribute('aria-expanded','false');}
   $('#week-list').hidden=next!=='week';$('#archive-list').hidden=next!=='archive';
   if(next==='consoles'){clearTimeout(expiryTimer);window.TechnoChollosConsolas.show();return;}
+  if(next==='reference'){clearTimeout(expiryTimer);window.TechnoChollosReferencia.show(sub);return;}
   if(next==='games'){
    clearTimeout(expiryTimer);
    const top=sub==='top';$('#games-heading').textContent=sub==='offers'?'Videojuegos PC':menuLabel(next,sub);$('#games-subtitle').textContent=top?'Las mayores rebajas guardadas '+(web?'en este navegador':'en este móvil')+' durante el mes. Las ofertas pueden haber terminado.':sub==='favorites'?'Juegos guardados y seguidos, aunque ahora no estén de oferta.':sub==='free'?'Juegos de pago que puedes quedarte a 0 € y anuncios de Epic.':'Ofertas en tiendas oficiales para España. Los juegos a 0 € solo aparecen cuando el motor los verifica.';
