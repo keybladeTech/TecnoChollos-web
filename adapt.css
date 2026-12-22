@@ -1,0 +1,12 @@
+/* Las columnas dependen del ancho útil, no de la relación de aspecto del monitor. */
+:root[data-client=web] .shell{width:100%;max-width:none;padding-inline:clamp(12px,2.6vw,60px)}
+:root[data-client=web] :is(#week-list,.games-list,.web-archive-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:clamp(8px,1vw,16px)}
+:root[data-client=web] .games-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr))}
+:root[data-client=web] .console-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,22.5rem),1fr));gap:clamp(8px,1vw,16px)}
+:root[data-client=web] :is(#week-list,.games-list,.web-archive-grid,.console-grid)[hidden]{display:none}
+:root[data-client=web] :is(.finder,.hardware-filters){max-width:min(100%,49rem)}
+:root[data-client=web] #archive-list .archive-group[open]{display:block}
+:root[data-client=web] :is(.card,.game-card,.console-card){min-inline-size:0;overflow-wrap:anywhere}
+:root[data-client=web] :is(.shop-rows,.game-card-actions,.game-prices,.hardware-filters,.game-quick){min-width:0}
+:root[data-client=web] :is(#game-detail,#catalog-dialog){max-height:calc(100dvh - 1.5rem);max-width:calc(100vw - 1.5rem)}
+@media(max-width:460px){:root[data-client=web] .console-intro{font-size:12px}:root[data-client=web] .console-filters label{max-width:none}}
