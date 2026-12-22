@@ -40,7 +40,11 @@ window.TechnoPcCatalog=(()=>{
   finally{if(i===generation){loading=false;draw();}}
  }
  function image(state,row){const art=state.querySelector('.pc-art');const cover=meta.get(row.slug)?.cover||row.cover;if(!coverRE.test(cover||'')||art.dataset.cover===cover)return;
-  art.dataset.cover=cover;const i=el('img');i.alt='';i.loading='eager';i.decoding='async';i.referrerPolicy='no-referrer';i.onload=()=>i.classList.add('ready');i.onerror=()=>i.remove();i.src=cover;art.append(i);
+  const small=cover.replace(/\/(?:384x512|192x256)\.webp$/,'/192x256.webp'),large=cover.replace(/\/(?:384x512|192x256)\.webp$/,'/384x512.webp');
+  art.dataset.cover=cover;const i=el('img'),priority=Number(state.dataset.coverOrder)<(window.matchMedia('(max-width: 720px)').matches?1:3);let retry=false;
+  i.alt='';i.width=51;i.height=69;i.loading=priority?'eager':'lazy';i.fetchPriority=priority?'high':'auto';i.decoding='async';i.referrerPolicy='no-referrer';
+  i.onload=()=>{if(art.dataset.cover!==cover){i.remove();return;}i.classList.add('ready');const prev=art.querySelector('img.ready:not(:last-child)');if(prev&&prev.src!==i.src&&prev.src.replace(/\/(?:192x256|384x512)[.]webp$/,'')!==i.src.replace(/\/(?:192x256|384x512)[.]webp$/,'')){window.TechnoPcViewer.horizontal(i,prev,1,()=>prev.remove());}else for(const old of art.querySelectorAll('img'))if(old!==i)old.remove();};
+  i.onerror=()=>{if(!retry&&art.dataset.cover===cover){retry=true;i.src=large;}else i.remove();};i.src=small;art.append(i);
  }
  function paint(r,node){image(node,r);const chip=node.querySelector('.pc-review'),m=meta.get(r.slug);chip.hidden=!(m?.n>0);if(!chip.hidden)chip.textContent=`${Math.round(100*m.p/m.n)} % positivas en Steam · ${ints.format(m.n)} reseñas`;}
  function enrich(rows){if(!visible||enriching||Date.now()<disableMetaUntil)return;const now=Date.now(),stale=s=>!(meta.get(s)?.until>now),q=rows.filter(r=>stale(r.slug)&&!inflight.has(r.slug)).slice(0,12).map(r=>r.slug);if(!q.length)return;enriching=true;const key=lastDraw;
@@ -64,7 +68,7 @@ window.TechnoPcCatalog=(()=>{
   }).catch(()=>{if(n===detailId&&box.open)rest.replaceChildren(el('p','pc-note','No se pudo consultar la ficha. Puedes seguir abriendo la oferta original.'));});
  }
  function detailsLegacy(g,buy){const m=/^(epic|ubisoft|ea):([a-z0-9-]{1,120})$/.exec(g?.favoriteKey||'');if(!m||g.store!==m[1])return;details({title:g.title,shop:m[1],slug:m[2],c:g.cents,buy});}
- function card(row){const c=el('article','pc-card'),art=el('div','pc-art'),copy=el('div','pc-info'),p=el('p','pc-money'),r=el('p','pc-review'),actions=el('div','pc-actions');c.dataset.pcSlug=row.slug;art.append(icon());r.hidden=true;
+ function card(row,index){const c=el('article','pc-card'),art=el('div','pc-art'),copy=el('div','pc-info'),p=el('p','pc-money'),r=el('p','pc-review'),actions=el('div','pc-actions');c.dataset.pcSlug=row.slug;c.dataset.coverOrder=index;art.append(icon());r.hidden=true;
   p.append(el('strong','',cur.format(row.c/100)),el('del','',cur.format(row.b/100)),el('span','pc-percent',`−${row.d} %`));
   actions.append(button('Ficha del juego',()=>details({...row,buy:()=>open(row.url)})),button('Ver oferta',()=>open(row.url),'visit'));if(hooks.compare){const cmp=button('Comparar e histórico',()=>hooks.compare(row,cmp));actions.append(cmp);}if(hooks.save)actions.append(button(hooks.isSaved(row)?'Guardado':'Guardar',()=>hooks.save({...row,cover:meta.get(row.slug)?.cover||row.cover})));
   copy.append(el('span','pc-shop',name[row.shop]),el('h2','',row.title),p,r,actions);c.append(art,copy);paint(row,c);return c;
