@@ -158,7 +158,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   for(const [sub,label] of children){const b=create('button','drawer-link',label);b.type='button';b.dataset.view=screen;b.dataset.sub=sub;b.onclick=()=>{if(drawer.classList.contains('is-closing'))return;select(screen,sub);window.scrollTo(0,0);menuSelection=true;hideDrawer();};links.append(b);drawerLinks.push(b);}
   group.append(heading,links);$('#drawer-links').append(group);drawerGroups[screen]=group;
  }
- window.closeTopDialog=()=>{for(const dialog of [drawer,$('#catalog-dialog'),$('#game-detail'),$('#pc-detail')])if(dialog.open){if(dialog===drawer)hideDrawer();else dialog.close();return;}};
+ window.closeTopDialog=()=>{if(window.TechnoPcViewer?.close())return;for(const dialog of [drawer,$('#catalog-dialog'),$('#game-detail'),$('#pc-detail')])if(dialog.open){if(dialog===drawer)hideDrawer();else dialog.close();return;}};
  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
  const df=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
  const at=s=>new Date(s+'T12:00:00Z');
@@ -401,6 +401,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const cardActions=create('div','game-card-actions');
   const compare=action('Comparar e histórico','compare',()=>showDetails(g.favoriteKey,compare,g.title));
   compare.setAttribute('aria-label','Comparar precios y ver histórico: '+g.title);cardActions.append(compare);
+  if(!g.savedOnly&&!g.historical&&!g.freePromo&&['epic','ubisoft','ea'].includes(g.store)){const f=action('Ficha del juego','',()=>window.TechnoPcCatalog.detailsLegacy(g,()=>send('openGame',g.id)));cardActions.append(f);}
   if(!g.savedOnly&&!g.historical){const share=action('Compartir','share',()=>send('shareGame',g.id));share.setAttribute('aria-label','Compartir oferta de '+g.title);cardActions.append(share);}
   if(g.savedOnly){info.append(create('p','game-meta',g.store==='catalog'?'Seguimiento en tiendas oficiales':'Sin oferta vigente en esta lista'),cardActions);row.append(art,info,star);return row;}
   const when=g.freePromo?'Reclámalo antes del '+df.format(g.ends):g.campaign?'Publicado '+df.format(g.seen):g.editorial?'Revisado '+df.format(g.seen):'Consultado '+df.format(g.seen);
