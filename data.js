@@ -136,10 +136,11 @@ function selectionURL_(store,url){
  const m=rules[store]?.exec(text_(url));if(!m)return null;const slug=(m[1]||m[2]).replace(/_/g,'-'), sku=store==='epic'?slug:m[2];return {slug,sku};
 }
 function selectionMedia_(registry,url){const by=registry?.schema===1&&registry.byOffer,m=by&&Object.prototype.hasOwnProperty.call(by,url)?by[url]:null;if(!m||typeof m.blurb!=='string'||!m.blurb||m.blurb.length>180)return null;
- if(m.store==='steam'){const id=m.id,c=cover_(m.cover);if(!Number.isSafeInteger(id)||id<10||id>9999999999||!/^https:\/\/(?:shared[.]akamai|shared[.]fastly|cdn[.]akamai)[.]steamstatic[.]com\//.test(c)||!c.includes('/apps/'+id+'/'))return null;return {store:'steam',url:'https://store.steampowered.com/app/'+id+'/',cover:c,blurb:m.blurb};}
+ if(m.store==='steam'){const id=m.id,c=cover_(m.cover);if(!Number.isSafeInteger(id)||id<10||id>9999999999||!/^https:\/\/(?:shared[.]akamai|shared[.]fastly|cdn[.]akamai)[.]steamstatic[.]com\//.test(c)||!c.includes('/apps/'+id+'/'))return null;const url='https://store.steampowered.com/app/'+id+'/',shots=Array.isArray(m.gallery)?m.gallery.slice(0,8):[],str=x=>typeof x==='string'?x.trim().slice(0,110):'',arr=x=>Array.isArray(x)?x.map(str).filter(Boolean).slice(0,6):[];return {store:'steam',url,cover:c,blurb:m.blurb,gallery:{source:'steam',url,images:shots.filter(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'&&y.length<=360))},spec:{systems:arr(m.metadata?.systems),genres:arr(m.metadata?.genres),date:str(m.metadata?.date),dev:arr(m.metadata?.dev)}};}
  if(m.store==='gog'&&/^https:\/\/www[.]gog[.]com\/game\/[a-z0-9_]{1,125}$/.test(m.url||'')&&/^https:\/\/images(?:-[1-4])?[.]gog-statics[.]com\/[a-f0-9]{64}_(?:ggvgm|ggvgl|ggvgl_2x)[.]jpg$/.test(m.cover||''))return {store:'gog',url:m.url,cover:m.cover,blurb:m.blurb};
  return null;
 }
+function selectionDetails_(registry,url){const by=registry?.schema===1&&registry.detailsByOffer,d=by&&Object.prototype.hasOwnProperty.call(by,url)?by[url]:null;return typeof d?.blurb==='string'&&d.blurb&&d.blurb.length<=180?{blurb:d.blurb}:null;}
 function datedSelection_(raw,now,registry=null){
  const day=24*3600000;
  if(raw?.schema!==2||raw.market!=='es'||raw.currency!=='EUR'||!raw.stores||typeof raw.stores!=='object'||Array.isArray(raw.stores))return null;
@@ -147,7 +148,7 @@ function datedSelection_(raw,now,registry=null){
  for(const store of DATED_STORES_){const feed=raw.stores[store];if(!feed||!Number.isSafeInteger(feed.checked)||feed.checked>now||feed.checked+day<=now||!Array.isArray(feed.rows)||feed.rows.length>12)continue;
   const seen=new Set();for(const x of feed.rows){const v=selectionURL_(store,x?.url),t=gameTitle_(x?.title);if(!v||seen.has(v.sku)||!t||!['standard','edition','pack'].includes(x.edition)||!Number.isSafeInteger(x.cents)||!Number.isSafeInteger(x.before)||!(x.cents>0&&x.before>x.cents&&x.before<=100000)||!Number.isSafeInteger(x.saleEnd)||x.saleEnd!==0&&(x.saleEnd<=now||x.saleEnd>feed.checked+45*day))continue;
    const d=pct_(x.cents,x.before);if(!(d>0&&d<100))continue;seen.add(v.sku);const slug=CATALOG.aliases?.[v.slug]||v.slug,ends=Math.min(feed.checked+day,x.saleEnd||Infinity),label={standard:'',edition:'Edición especial',pack:'Paquete de juegos'}[x.edition];
-   out.push({...gameRow_(store+':'+x.url,slug,t,store,x.url,x.cover,x.cents,x.before,d,feed.checked,ends),editorial:true,datedSelection:true,editionLabel:label,backupMedia:selectionMedia_(registry,x.url),saleEnd:x.saleEnd});
+   out.push({...gameRow_(store+':'+x.url,slug,t,store,x.url,x.cover,x.cents,x.before,d,feed.checked,ends),editorial:true,datedSelection:true,editionLabel:label,backupMedia:selectionMedia_(registry,x.url),sellerInfo:selectionDetails_(registry,x.url),saleEnd:x.saleEnd});
   }
  }
  return out;
