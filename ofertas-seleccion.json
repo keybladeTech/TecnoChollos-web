@@ -4,7 +4,7 @@
   "currency": "EUR",
   "stores": {
     "ubisoft": {
-      "checked": 1797984136505,
+      "checked": 1797986820949,
       "rows": [
         {
           "title": "Assassin’s Creed Shadows",
@@ -68,6 +68,51 @@
           "cents": 4499,
           "before": 5999,
           "saleEnd": 1799316000000
+        },
+        {
+          "title": "Tom Clancy's Rainbow Six Siege Elite Edition",
+          "edition": "edition",
+          "url": "https://store.ubisoft.com/es/tom-clancys-rainbow-six-siege---elite-edition/67c1bc71f98b730ad03b5d48.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dwf3ffc0d6/images/large/67c1bc71f98b730ad03b5d48.jpg?sw=300&sh=395&sm=fit",
+          "cents": 999,
+          "before": 1999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Avatar: Frontiers of Pandora",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/avatar--frontiers-of-pandora-tm-/60c30ca40d253c1914049e93.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw2d0a6972/images/large/60c30ca40d253c1914049e93.jpg?sw=300&sh=395&sm=fit",
+          "cents": 1499,
+          "before": 2999,
+          "saleEnd": 1799312400000
+        },
+        {
+          "title": "Assassin's Creed Valhalla",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/assassins-creed-valhalla/5e849c6c5cdf9a21c0b4e731.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw3edc2aad/images/large/5e849c6c5cdf9a21c0b4e731.jpg?sw=300&sh=395&sm=fit",
+          "cents": 600,
+          "before": 5999,
+          "saleEnd": 1799312400000
+        },
+        {
+          "title": "Anno 117: Pax Romana",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/anno-117--pax-romana/6638e5dcaa201a2d55bcc772.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dwefc49bdc/images/large/6638e5dcaa201a2d55bcc772.jpg?sw=300&sh=395&sm=fit",
+          "cents": 3599,
+          "before": 5999,
+          "saleEnd": 1799312400000
+        },
+        {
+          "title": "Skull and Bones",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/skull-and-bones/6295077a27efc536e38350a0.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw86249972/images/large/6295077a27efc536e38350a0.jpg?sw=300&sh=395&sm=fit",
+          "cents": 300,
+          "before": 2999,
+          "saleEnd": 1799312400000
         }
       ]
     },
@@ -76,7 +121,7 @@
       "rows": []
     },
     "xbox": {
-      "checked": 1797984309380,
+      "checked": 1797986820949,
       "rows": [
         {
           "title": "NBA 2K27 Edición Estándar",
@@ -178,7 +223,7 @@
       ]
     },
     "battle": {
-      "checked": 1797984377672,
+      "checked": 1797986820949,
       "rows": [
         {
           "title": "Avowed Edición Prémium",
@@ -239,6 +284,46 @@
           "saleEnd": 0,
           "edition": "edition",
           "cover": "https://img.juegosdeoferta.com/covers/4127/967d5743/384x512.webp"
+        },
+        {
+          "title": "Call of Duty®: Modern Warfare® II",
+          "edition": "standard",
+          "url": "https://eu.shop.battle.net/es-es/product/call-of-duty-modern-warfare-ii?p=1051129",
+          "cents": 2099,
+          "before": 6999,
+          "saleEnd": 0
+        },
+        {
+          "title": "Cyberpunk 2077",
+          "edition": "standard",
+          "url": "https://eu.shop.battle.net/es-es/product/cyberpunk-2077?p=2151562",
+          "cents": 1799,
+          "before": 5999,
+          "saleEnd": 0
+        },
+        {
+          "title": "DOOM: The Dark Ages",
+          "edition": "standard",
+          "url": "https://eu.shop.battle.net/es-es/product/doom-the-dark-ages?p=1936438",
+          "cents": 2499,
+          "before": 4999,
+          "saleEnd": 0
+        },
+        {
+          "title": "Sea of Thieves: 2026 Edition",
+          "edition": "standard",
+          "url": "https://eu.shop.battle.net/es-es/product/sea-of-thieves?p=1915978",
+          "cents": 999,
+          "before": 3999,
+          "saleEnd": 0
+        },
+        {
+          "title": "The Outer Worlds 2",
+          "edition": "standard",
+          "url": "https://eu.shop.battle.net/es-es/product/the-outer-worlds-2?p=1961690",
+          "cents": 2799,
+          "before": 6999,
+          "saleEnd": 0
         }
       ]
     }
