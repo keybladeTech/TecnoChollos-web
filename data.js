@@ -30,7 +30,7 @@ function classify_(value,catalog){
 // TechnoChollos 1.9, runtime para una aplicación web privada de Apps Script.
 // Todas las peticiones salen de esta lista local o usan identificadores estrictamente validados.
 const HOUR=3600000, DAY=24*HOUR, KEY=/^[a-z0-9-]{1,120}$/;
-const GAME_ORDER=['steam','epic','ubisoft','gog','ea'];
+const GAME_ORDER=['steam','epic','ubisoft','gog','xbox','battle'];
 const GAME_API='https://juegosdeoferta.com/api/v1/';
 const EPIC_API='https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?allowCountries=ES&country=ES&locale=es-ES';
 const EPIC_STORE='https://store.epicgames.com/es-ES/';
@@ -130,12 +130,38 @@ function editorial_(now){return list_(CATALOG.editorial).flatMap(x=>{
   if(!m||!x.seen||x.seen>now||!x.ends||x.ends<=now||p<40||!cover_(x.cover)||!gameTitle_(x.title))return [];
   const slug=CATALOG.aliases?.[m[1]]||m[1];return [{...gameRow_(x.store+':'+x.url,slug,x.title,x.store,x.url,x.cover,x.cents,x.before,p,x.seen,x.ends),campaign:true,editorial:true}];
  });}
+const DATED_STORES_=['ubisoft','epic','xbox','battle'];
+function selectionURL_(store,url){
+ const rules={ubisoft:/^https:\/\/store\.ubisoft\.com\/es\/([a-z0-9-]{1,120})\/([a-f0-9]{24})\.html$/,epic:/^https:\/\/store\.epicgames\.com\/(?:es-ES\/p\/([a-z0-9-]{1,120})|p\/([a-z0-9-]{1,120})\?lang=es-ES)$/,xbox:/^https:\/\/www\.xbox\.com\/es-ES\/games\/store\/([a-z0-9-]{1,120})\/([a-z0-9]{12})$/,battle:/^https:\/\/eu\.shop\.battle\.net\/es-es\/product\/([a-z0-9_\-]{1,120})\?p=([1-9]\d{1,10})$/};
+ const m=rules[store]?.exec(text_(url));if(!m)return null;const slug=(m[1]||m[2]).replace(/_/g,'-'), sku=store==='epic'?slug:m[2];return {slug,sku};
+}
+function selectionMedia_(registry,url){const by=registry?.schema===1&&registry.byOffer,m=by&&Object.prototype.hasOwnProperty.call(by,url)?by[url]:null;if(!m||typeof m.blurb!=='string'||!m.blurb||m.blurb.length>180)return null;
+ if(m.store==='steam'){const id=m.id,c=cover_(m.cover);if(!Number.isSafeInteger(id)||id<10||id>9999999999||!/^https:\/\/(?:shared[.]akamai|shared[.]fastly|cdn[.]akamai)[.]steamstatic[.]com\//.test(c)||!c.includes('/apps/'+id+'/'))return null;return {store:'steam',url:'https://store.steampowered.com/app/'+id+'/',cover:c,blurb:m.blurb};}
+ if(m.store==='gog'&&/^https:\/\/www[.]gog[.]com\/game\/[a-z0-9_]{1,125}$/.test(m.url||'')&&/^https:\/\/images(?:-[1-4])?[.]gog-statics[.]com\/[a-f0-9]{64}_(?:ggvgm|ggvgl|ggvgl_2x)[.]jpg$/.test(m.cover||''))return {store:'gog',url:m.url,cover:m.cover,blurb:m.blurb};
+ return null;
+}
+function datedSelection_(raw,now,registry=null){
+ const day=24*3600000;
+ if(raw?.schema!==2||raw.market!=='es'||raw.currency!=='EUR'||!raw.stores||typeof raw.stores!=='object'||Array.isArray(raw.stores))return null;
+ const out=[];
+ for(const store of DATED_STORES_){const feed=raw.stores[store];if(!feed||!Number.isSafeInteger(feed.checked)||feed.checked>now||feed.checked+day<=now||!Array.isArray(feed.rows)||feed.rows.length>12)continue;
+  const seen=new Set();for(const x of feed.rows){const v=selectionURL_(store,x?.url),t=gameTitle_(x?.title);if(!v||seen.has(v.sku)||!t||!['standard','edition','pack'].includes(x.edition)||!Number.isSafeInteger(x.cents)||!Number.isSafeInteger(x.before)||!(x.cents>0&&x.before>x.cents&&x.before<=100000)||!Number.isSafeInteger(x.saleEnd)||x.saleEnd!==0&&(x.saleEnd<=now||x.saleEnd>feed.checked+45*day))continue;
+   const d=pct_(x.cents,x.before);if(!(d>0&&d<100))continue;seen.add(v.sku);const slug=CATALOG.aliases?.[v.slug]||v.slug,ends=Math.min(feed.checked+day,x.saleEnd||Infinity),label={standard:'',edition:'Edición especial',pack:'Paquete de juegos'}[x.edition];
+   out.push({...gameRow_(store+':'+x.url,slug,t,store,x.url,x.cover,x.cents,x.before,d,feed.checked,ends),editorial:true,datedSelection:true,editionLabel:label,backupMedia:selectionMedia_(registry,x.url),saleEnd:x.saleEnd});
+  }
+ }
+ return out;
+}
+async function getDatedSelections(){
+ async function local(file,cap){const r=await fetch(new URL(file,document.baseURI),{credentials:'omit',redirect:'error',cache:'no-cache',signal:AbortSignal.timeout(6500)});if(r.status!==200||!/^application\/json(?:;|$)/i.test(r.headers.get('Content-Type')||''))return null;const t=await r.text();if(t.length>cap)return null;return JSON.parse(t);}
+ try{const [rows,media]=await Promise.all([local('ofertas-seleccion.json',36000),local('medios-juegos.json',64000).catch(()=>null)]);return datedSelection_(rows,Date.now(),media);}catch(_){return null;}
+}
 async function getGames(){
  const cache='pagesGames', previous=cacheGet_(cache);if(previous)return previous;
  const now=Date.now(),shops={},live=['steam','gog'],result={deals:[],upcoming:[],partial:false,freePartial:true,upcomingPartial:true,checked:0};
  const response=await fetchBatch_(live.map(s=>fetchOpts_(GAME_API+'deals?market=es&platform='+s+'&official_only=true&sort=popularidad&limit=50')));
  live.forEach((s,i)=>{try{shops[s]=paid_(readResponse_(response[i],393216),s,upstreamTime_(response[i],now));result.checked=now;}catch(_){result.partial=true;shops[s]=[];}});
- for(const offer of editorial_(now))(shops[offer.store]||(shops[offer.store]=[])).push(offer);
+ for(const offer of editorial_(now).filter(x=>!DATED_STORES_.includes(x.store)&&x.store!=='ea'))(shops[offer.store]||(shops[offer.store]=[])).push(offer);
  for(let i=0;i<12;i++)for(const shop of GAME_ORDER){const x=shops[shop]?.[i];if(x)result.deals.push(x);}
  cacheSet_(cache,result,result.partial?90:600);return result;
 }
@@ -156,8 +182,8 @@ async function gameDetails(slug,title){slug=text_(slug);title=gameTitle_(title);
  const matched=x=>x?.game?.slug===slug&&identity(x.game.title)===identity(title)&&x.market==='es'&&x.edition?.kind==='standard';
  const prices=[], points=[];const out={prices,points,priceError:false,historyError:false};
  if(!matched(data.prices)||data.prices.currency!=='EUR'||!Array.isArray(data.prices.offers)){out.priceError=true;}else{
-  const aliases={epic:['epic-games','epic-games-store'],ubisoft:['ubisoft-connect'],ea:['ea-app']};
-  for(const r of data.prices.offers){const s=r.store?.slug,a=cents_(r.price),z=when_(r.saleEndsAt),u=officialGo_(r);if(!GAME_ORDER.includes(s)||r.kind!=='official'||r.region!=='España'||(r.platform!==s&&!list_(aliases[s]).includes(r.platform))||a<0||!u||(r.saleEndsAt&&z<=now))continue;
+  const aliases={epic:['epic-games','epic-games-store'],ubisoft:['ubisoft-connect']};
+  for(const r of data.prices.offers){const s=r.store?.slug,a=cents_(r.price),z=when_(r.saleEndsAt),u=officialGo_(r);if(s==='epic'||!GAME_ORDER.includes(s)||r.kind!=='official'||r.region!=='España'||(r.platform!==s&&!list_(aliases[s]).includes(r.platform))||a<0||!u||(r.saleEndsAt&&z<=now))continue;
    prices.push(gameRow_('compare:'+s+':'+r.offerId,slug,title,s,u,'',a,cents_(r.regularPrice),Number(r.discountPct),now,z));
   }
  }
@@ -169,5 +195,5 @@ async function gameDetails(slug,title){slug=text_(slug);title=gameTitle_(title);
  return out;
 }
 
-return Object.freeze({getHardware,getGames,findGames,gameDetails,pcCover:k=>CATALOG.covers?.[k]||""});
+return Object.freeze({getHardware,getGames,getDatedSelections,findGames,gameDetails,pcCover:k=>CATALOG.covers?.[k]||""});
 })();

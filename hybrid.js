@@ -13,6 +13,7 @@ window.TechnoChollosHybrid=(()=>{
  }
  function bar(text){const node=document.querySelector('#web-engine-status');if(node)node.textContent=text;}
  async function getHardware(){
+  const stores=new Set(['ubisoft','epic','xbox','battle']);
   const local=direct.getHardware();if(!endpoint){bar('Motor adicional sin configurar. Solo se consultan CheckedPrice y Chollosmaniacos.');return local;}
   const engine=request('catalogos').catch(()=>null);const [base,extra]=await Promise.all([local,engine]);
   if(!extra?.feeds||!Array.isArray(extra.entries)||extra.entries.length>400){bar('Motor adicional no disponible. Se muestran los datos de las fuentes accesibles desde el navegador.');return base;}
@@ -24,8 +25,12 @@ window.TechnoChollosHybrid=(()=>{
   return {...base,feeds,entries:[...base.entries,...entries]};
  }
  async function getGames(){
-  try{const data=await request('juegos');if(!Array.isArray(data.deals)||data.deals.length>110||!Array.isArray(data.upcoming)||data.upcoming.length>8)throw Error('Datos no válidos');return data;}
-  catch(_){return direct.getGames();}
+  const dated=direct.getDatedSelections();let data;
+  try{data=await request('juegos');if(!Array.isArray(data.deals)||data.deals.length>110||!Array.isArray(data.upcoming)||data.upcoming.length>8)throw Error('Datos no válidos');}
+  catch(_){data=await direct.getGames();}
+  const stores=new Set(['ubisoft','epic','xbox','battle']);
+  const local=await dated,now=Date.now(),fallback=data.deals.filter(x=>stores.has(x?.store)&&x.datedSelection===true&&typeof x.ends==='number'&&x.ends>now&&x.seen<=now&&now-x.seen<86400000).slice(0,48);
+  return {...data,deals:[...data.deals.filter(x=>x?.store!=='ea'&&(!stores.has(x?.store)||x.freePromo===true)),...(local??fallback)]};
  }
  async function getConsoleReference(){const d=await request('consolas');if(typeof d.csv!=='string'||d.csv.length>50000)throw Error('Datos de consolas no válidos');return d;}
  return Object.freeze({getHardware,getGames,getConsoleReference,pcRequest:(action,params)=>request(action,params),getReference:(type,page)=>request('referencia',{tipo:type,pagina:page}),findGames:direct.findGames,gameDetails:direct.gameDetails});

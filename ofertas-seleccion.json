@@ -1,0 +1,246 @@
+{
+  "schema": 2,
+  "market": "es",
+  "currency": "EUR",
+  "stores": {
+    "ubisoft": {
+      "checked": 1797984136505,
+      "rows": [
+        {
+          "title": "Assassin’s Creed Shadows",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/assassins-creed-shadows/660e5a03fbff4e2940488bcd.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw10cd2e73/images/large/660e5a03fbff4e2940488bcd.jpg?sw=300&sh=395&sm=fit",
+          "cents": 2800,
+          "before": 6999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Tom Clancy’s The Division 2",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/tom-clancys-the-division-2/5b06a3984e0165fa45ffdcc5.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw43d498a2/images/large/5b06a3984e0165fa45ffdcc5.jpg?sw=300&sh=395&sm=fit",
+          "cents": 750,
+          "before": 2999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Far Cry 6",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/far-cry-6/5ecd2c925cdf9a1528a8c1d1.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw7387f247/images/large/5ecd2c925cdf9a1528a8c1d1.jpg?sw=300&sh=395&sm=fit",
+          "cents": 1500,
+          "before": 5999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Star Wars Outlaws",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/star-wars-outlaws/645ba713a9ce0448bffa4c12.html",
+          "cover": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dwa598c10f/images/large/645ba713a9ce0448bffa4c12.jpg?sw=300&sh=395&sm=fit",
+          "cents": 1400,
+          "before": 6999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "The Crew Motorfest",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/the-crew-motorfest/63bc67dbd406ab22f1174305.html",
+          "cover": "https://img.juegosdeoferta.com/covers/547/954bfc6c/384x512.webp",
+          "cents": 1200,
+          "before": 5999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Anno 1800",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/anno-1800/5b647010ef3aa548048c5958.html",
+          "cover": "https://img.juegosdeoferta.com/covers/529/36ce37b2/384x512.webp",
+          "cents": 1500,
+          "before": 5999,
+          "saleEnd": 1799316000000
+        },
+        {
+          "title": "Assassin's Creed Black Flag Resynced",
+          "edition": "standard",
+          "url": "https://store.ubisoft.com/es/assassins-creed-black-flag-resynced/699e938f2f25b911ef69de95.html",
+          "cover": "https://img.juegosdeoferta.com/covers/39/478129ba/384x512.webp",
+          "cents": 4499,
+          "before": 5999,
+          "saleEnd": 1799316000000
+        }
+      ]
+    },
+    "epic": {
+      "checked": 1797984377672,
+      "rows": []
+    },
+    "xbox": {
+      "checked": 1797984309380,
+      "rows": [
+        {
+          "title": "NBA 2K27 Edición Estándar",
+          "url": "https://www.xbox.com/es-ES/games/store/nba-2k27-edicion-estandar/9nb8z7tgs7lb",
+          "cents": 3199,
+          "before": 7999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/15/e212135d/384x512.webp"
+        },
+        {
+          "title": "Onimusha: Way of the Sword",
+          "url": "https://www.xbox.com/es-ES/games/store/onimusha-way-of-the-sword/9pjmhtrc9wkb",
+          "cents": 5599,
+          "before": 7999,
+          "saleEnd": 0,
+          "edition": "standard"
+        },
+        {
+          "title": "007 First Light - Standard Edition",
+          "url": "https://www.xbox.com/es-ES/games/store/007-first-light-standard-edition/9npf9f0dcvks",
+          "cents": 3499,
+          "before": 6999,
+          "saleEnd": 0,
+          "edition": "standard"
+        },
+        {
+          "title": "The Blood of Dawnwalker",
+          "url": "https://www.xbox.com/es-ES/games/store/the-blood-of-dawnwalker/9mvwt39j9r2c",
+          "cents": 5599,
+          "before": 6999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/113/1bf0e912/384x512.webp"
+        },
+        {
+          "title": "ARC Raiders",
+          "url": "https://www.xbox.com/es-ES/games/store/arc-raiders/9ndf1f263rz4",
+          "cents": 1999,
+          "before": 3999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/32/55841c15/384x512.webp"
+        },
+        {
+          "title": "Hogwarts Legacy: Edición Digital Deluxe",
+          "url": "https://www.xbox.com/es-ES/games/store/hogwarts-legacy-edicion-digital-deluxe/9mw10gx140n1",
+          "cents": 849,
+          "before": 8499,
+          "saleEnd": 0,
+          "edition": "edition",
+          "cover": "https://img.juegosdeoferta.com/covers/333/247a736f/384x512.webp"
+        },
+        {
+          "title": "No More Room in Hell 2",
+          "url": "https://www.xbox.com/es-ES/games/store/no-more-room-in-hell-2/9pf1q2f7jm9g",
+          "cents": 2029,
+          "before": 2899,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/666/472f6e2a/384x512.webp"
+        },
+        {
+          "title": "FINAL FANTASY VII REBIRTH",
+          "url": "https://www.xbox.com/es-ES/games/store/final-fantasy-vii-rebirth/9np9f7wwkrp1",
+          "cents": 899,
+          "before": 5999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/401/5d94595f/384x512.webp"
+        },
+        {
+          "title": "The Witcher 3: Wild Hunt — Remastered",
+          "url": "https://www.xbox.com/es-ES/games/store/the-witcher-3-wild-hunt-remastered/c261457lcnmj",
+          "cents": 1999,
+          "before": 4999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/254/49f6c017/384x512.webp"
+        },
+        {
+          "title": "PEAK",
+          "url": "https://www.xbox.com/es-ES/games/store/peak/9nmkf7lpvx44",
+          "cents": 759,
+          "before": 949,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/53/7d6b66fb/384x512.webp"
+        },
+        {
+          "title": "Cyberpunk 2077",
+          "url": "https://www.xbox.com/es-ES/games/store/cyberpunk-2077/bx3m8l83bbrw",
+          "cents": 1799,
+          "before": 5999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/12/dd31b1c2/384x512.webp"
+        }
+      ]
+    },
+    "battle": {
+      "checked": 1797984377672,
+      "rows": [
+        {
+          "title": "Avowed Edición Prémium",
+          "url": "https://eu.shop.battle.net/es-es/product/avowed?p=1884119",
+          "cents": 2999,
+          "before": 5999,
+          "saleEnd": 0,
+          "edition": "edition"
+        },
+        {
+          "title": "Colección arcade de Blizzard®",
+          "url": "https://eu.shop.battle.net/es-es/product/blizzard-arcade-collection?p=166626",
+          "cents": 999,
+          "before": 1999,
+          "saleEnd": 0,
+          "edition": "pack"
+        },
+        {
+          "title": "Call of Duty®: Modern Warfare 4 - Edición de Archivo",
+          "url": "https://eu.shop.battle.net/es-es/product/call-of-duty-modern-warfare-4?p=2073603",
+          "cents": 7499,
+          "before": 9999,
+          "saleEnd": 0,
+          "edition": "edition",
+          "cover": "https://img.juegosdeoferta.com/covers/170914/25cc5315/384x512.webp"
+        },
+        {
+          "title": "Crash Bandicoot™ 4: It’s About Time",
+          "url": "https://eu.shop.battle.net/es-es/product/crash-bandicoot-4?p=165996",
+          "cents": 1999,
+          "before": 3999,
+          "saleEnd": 0,
+          "edition": "standard"
+        },
+        {
+          "title": "Diablo II: Resurrected™ – Infernal Edition",
+          "url": "https://eu.shop.battle.net/es-es/product/diablo_ii_resurrected?p=2030425",
+          "cents": 2599,
+          "before": 3999,
+          "saleEnd": 0,
+          "edition": "edition",
+          "cover": "https://img.juegosdeoferta.com/covers/171/81e71aea/384x512.webp"
+        },
+        {
+          "title": "The Witcher 3: Wild Hunt — Remastered",
+          "url": "https://eu.shop.battle.net/es-es/product/the-witcher-3-wild-hunt-remastered?p=2121941",
+          "cents": 1999,
+          "before": 4999,
+          "saleEnd": 0,
+          "edition": "standard",
+          "cover": "https://img.juegosdeoferta.com/covers/254/49f6c017/384x512.webp"
+        },
+        {
+          "title": "Tony Hawk's™ Pro Skater™ 3 + 4 - Edición Digital Deluxe",
+          "url": "https://eu.shop.battle.net/es-es/product/tony-hawks-pro-skater-3-4?p=1964332",
+          "cents": 3149,
+          "before": 6999,
+          "saleEnd": 0,
+          "edition": "edition",
+          "cover": "https://img.juegosdeoferta.com/covers/4127/967d5743/384x512.webp"
+        }
+      ]
+    }
+  }
+}

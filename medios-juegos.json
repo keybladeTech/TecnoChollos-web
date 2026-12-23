@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "byOffer": {
+    "https://www.xbox.com/es-ES/games/store/onimusha-way-of-the-sword/9pjmhtrc9wkb": {
+      "id": 2638890,
+      "blurb": "Miyamoto Musashi se enfrenta a los Genma en Kioto con el poder del guantelete Oni.",
+      "store": "steam",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2638890/d1dbd37ec8ae2471bfd07f4235ea57dfc1f2a767/capsule_616x353.jpg"
+    },
+    "https://www.xbox.com/es-ES/games/store/007-first-light-standard-edition/9npf9f0dcvks": {
+      "id": 3768760,
+      "blurb": "Acción y espionaje con un James Bond joven, desde su formación en el MI6 hasta sus primeras misiones.",
+      "store": "steam",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/aad446acbf1a98a8454c0477e67b3b1e663c4f90/capsule_616x353_alt_assets_6.jpg"
+    },
+    "https://eu.shop.battle.net/es-es/product/avowed?p=1884119": {
+      "id": 2457220,
+      "blurb": "Rol de fantasía en primera persona. Explora las Tierras Vivientes de Eora e investiga una plaga que amenaza la región.",
+      "store": "steam",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2457220/capsule_616x353.jpg"
+    },
+    "https://eu.shop.battle.net/es-es/product/crash-bandicoot-4?p=165996": {
+      "id": 1378990,
+      "blurb": "Crash y Coco recorren mundos y dimensiones para reunir las Máscaras Cuánticas y detener a Neo Cortex y N. Tropy.",
+      "store": "steam",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1378990/capsule_616x353.jpg"
+    }
+  }
+}
