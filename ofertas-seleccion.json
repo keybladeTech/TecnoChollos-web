@@ -4,7 +4,7 @@
   "currency": "EUR",
   "stores": {
     "ubisoft": {
-      "checked": 1798016430661,
+      "checked": 1798103340639,
       "rows": [
         {
           "title": "Assassin’s Creed Shadows",
@@ -121,7 +121,7 @@
       "rows": []
     },
     "xbox": {
-      "checked": 1798016430661,
+      "checked": 1798103340639,
       "rows": [
         {
           "title": "NBA 2K27 Edición Estándar",
@@ -219,11 +219,20 @@
           "saleEnd": 0,
           "edition": "standard",
           "cover": "https://img.juegosdeoferta.com/covers/12/dd31b1c2/384x512.webp"
+        },
+        {
+          "title": "Microsoft Flight Simulator 2024 - Premium Deluxe Edition",
+          "url": "https://www.xbox.com/es-ES/games/store/microsoft-flight-simulator-2024-premium-deluxe-edition/9n7j4dkk7v15",
+          "cents": 9806,
+          "before": 14009,
+          "saleEnd": 0,
+          "edition": "edition",
+          "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2537590/8fa176d72210f43c71d50f4c8ffca70a4f171e62/capsule_616x353.jpg?t=1791557822"
         }
       ]
     },
     "battle": {
-      "checked": 1798016430661,
+      "checked": 1798103340639,
       "rows": [
         {
           "title": "Avowed Edición Prémium",
