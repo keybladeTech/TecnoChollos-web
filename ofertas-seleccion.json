@@ -4,7 +4,7 @@
   "currency": "EUR",
   "stores": {
     "ubisoft": {
-      "checked": 1798188784459,
+      "checked": 1798275278047,
       "rows": [
         {
           "title": "Assassin’s Creed Shadows",
@@ -121,7 +121,7 @@
       "rows": []
     },
     "xbox": {
-      "checked": 1798188784459,
+      "checked": 1798275278047,
       "rows": [
         {
           "title": "NBA 2K27 Edición Estándar",
@@ -232,7 +232,7 @@
       ]
     },
     "battle": {
-      "checked": 1798188784459,
+      "checked": 1798275278047,
       "rows": [
         {
           "title": "Avowed Edición Prémium",
